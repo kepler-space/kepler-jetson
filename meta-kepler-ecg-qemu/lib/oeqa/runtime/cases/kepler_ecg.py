@@ -37,6 +37,13 @@ class KeplerEcgNetworkTest(KeplerEcgTest):
                              'gpioget -c "${BLADE_ID_CHIP}" --numeric 109 127 98 104 96')
         self.assertEqual(output.split(), ['0'] * 5, msg=output)
 
+    @OETestDepends(['ssh.SSHTest.test_ssh'])
+    def test_tcp_bbr_default(self):
+        output = self.run_ok('sysctl -n net.ipv4.tcp_congestion_control')
+        self.assertEqual(output.strip(), 'bbr', msg=output)
+        output = self.run_ok('sysctl -n net.ipv4.tcp_available_congestion_control')
+        self.assertIn('cubic', output.split(), msg=output)
+
 
 class KeplerEcgPeripheralTest(KeplerEcgTest):
 
