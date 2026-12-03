@@ -1,3 +1,5 @@
+require recipes-kernel/linux/kepler-kernel-common.inc
+
 FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
 
 SRC_URI:append:kepler-ecg-qemu = " file://kepler-ecg-qemu.cfg"
